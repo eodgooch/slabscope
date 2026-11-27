@@ -1,0 +1,3 @@
+# Anchoring prefers the lower neighbor and crosses Graders only through Grade Ratios
+
+When a Graded Item has too few Comps, it's anchored on the nearest Grade on the same Grader's Grade Ladder. When two neighbors are equally near, the lower one wins (BGS 9.5 anchors on BGS 9 before BGS 10). Grades from different Graders have no shared number line, so cross-Grader anchoring only uses a Grade Ratio that is either measured or listed in the default table. Those default pairings also pair down (BGS 9.5 maps to PSA 9, not PSA 10). The lower-neighbor rule picks the Anchor; the Grade Ratio still scales the value to the target Grade.

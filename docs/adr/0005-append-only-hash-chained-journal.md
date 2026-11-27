@@ -1,0 +1,3 @@
+# The Journal is append-only, hash-chained and enforced in the database
+
+Every Journal Entry carries a hash of its contents plus the previous Entry's hash. A daily Checkpoint of the chain head is published, so any rewrite of history is detectable from outside. Append-only isn't left to application code: the app role has no `UPDATE` or `DELETE` grant on Journal tables, and a trigger rejects them even from the owner role outside migrations. Corrections are Reversals. The consequence is that Transactions are recorded one at a time (a single-writer lock serializes appends so the chain stays linear). That's acceptable at this volume and stated plainly as the scaling limit.
